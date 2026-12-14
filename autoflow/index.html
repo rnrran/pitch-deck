@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoFlow · Pitch (Tiket Work Order)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* === THEME VARIABLES AND TYPE (ticket) === */
+
+:root{--stage-bg:#ece6d8;--paper:#ece6d8;--ink:#12151b;--red:#c8242b;--slide-bg:var(--paper)}
+.slide{font-family:'IBM Plex Mono',monospace;color:var(--ink);background-color:var(--paper);
+ background-image:radial-gradient(circle at 20% 20%,rgba(0,0,0,.05) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.04) 0 2px,transparent 3px);background-size:38px 38px,57px 57px}
+.slide[data-surface=dark]{background-color:var(--ink);color:#f3eee2;background-image:none}
+.slide[data-surface=accent]{background-color:var(--red);color:#fff;background-image:none}
+.chrome{font-size:24px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.chrome .eyebrow{color:var(--red)}
+.slide[data-surface=accent] .chrome .eyebrow,.slide[data-surface=dark] .chrome .eyebrow{color:inherit;opacity:.9}
+.chrome .pg{opacity:.6}
+.tape{position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,var(--ink) 22px 44px)}
+.tape.t1{top:0}.tape.t2{bottom:0}
+.slide[data-surface=accent] .tape{background:repeating-linear-gradient(-45deg,#fff 0 22px,var(--ink) 22px 44px)}
+h1,h2,h3{font-family:'Big Shoulders Display',sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+h2{font-size:116px}
+.slide.shot h2,.slide.phones h2,.slide.pwa h2{font-size:92px}
+.slide.cards h2,.slide.compare h2,.slide.wins h2{font-size:92px}
+h2 .hl{color:var(--red)}
+.big{font-size:230px;line-height:.9}
+h3{font-size:64px;margin:14px 0 18px}
+p,.bl li{font-size:34px;line-height:1.5}
+.bl li::before{content:'';position:absolute;left:0;top:.62em;width:16px;height:16px;background:var(--red)}
+.slide[data-surface=accent] .bl li::before{background:#fff}
+.frame{border:4px solid var(--ink);background:#fff;box-shadow:14px 14px 0 var(--ink)}
+.slide[data-surface=accent] .frame{box-shadow:14px 14px 0 var(--ink)}
+.frame.phone{border-radius:34px;overflow:hidden}
+.tags span{font-size:30px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;border:3px solid currentColor}
+.col code,.col h3{display:block}
+code{font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;letter-spacing:.1em;color:var(--red)}
+.slide[data-surface=dark] code{color:#ff6b6b}
+.note{font-size:28px;opacity:.75}
+.nums b{font-family:'Big Shoulders Display';font-weight:900;font-size:215px;line-height:.85;color:var(--ink);white-space:nowrap}
+.nums span{font-size:30px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.diagram .node{border:3px solid #f3eee2;font-size:38px;font-weight:600}
+.diagram .node.hot{background:var(--red);border-color:var(--red)}
+.diagram .node small{font-size:24px;font-weight:400;opacity:.8}
+.ar{font-size:60px;color:var(--red)}
+.slide.title h1{font-size:420px;line-height:.82}
+.slide.title h1 em{font-style:normal;color:var(--red)}
+.title .wo{font-size:30px;letter-spacing:.22em;color:var(--red);font-weight:600;margin-bottom:26px}
+.title .sub{font-size:42px;line-height:1.45;max-width:1000px;margin-top:60px}
+.title .logo{position:absolute;right:110px;top:110px;width:140px;height:140px;border-radius:26px;background:#fff;padding:10px;border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink)}
+.title .stub{position:absolute;right:110px;bottom:130px;border-left:4px dashed var(--ink);padding-left:40px;font-size:28px;line-height:1.8}
+.title .stub b{display:block;font-size:22px;letter-spacing:.2em;color:var(--red)}
+.closing h1{font-size:360px;line-height:.85}
+.closing .sub{font-size:40px;margin-top:50px;letter-spacing:.04em}
+.card{border:4px solid var(--ink);background:rgba(255,255,255,.55);box-shadow:10px 10px 0 var(--ink)}
+.card .n{font-family:'Big Shoulders Display';font-weight:900;font-size:76px;line-height:1;color:var(--red)}
+.card h3{font-size:56px;margin:6px 0 14px}.card p{font-size:30px;line-height:1.45}
+.compare .head{font-size:24px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;opacity:.7}
+.compare .row{border-top:3px solid var(--ink);font-size:36px}
+.compare .from{opacity:.6}.compare .to{font-weight:600}.to-ar{font-size:54px;color:var(--red);text-align:center}
+.lead{font-size:40px}.foot{font-size:28px;letter-spacing:.1em;opacity:.8}
+.nums.wins b{font-size:96px;line-height:1;white-space:nowrap}
+.nums.wins span{font-size:28px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:400}
+.slide[data-surface=accent] .nums b{color:var(--ink)}
+.progress{position:absolute;left:0;bottom:22px;height:8px;background:var(--red);z-index:50;transition:width .4s}
+
+/* === FIXED 16:9 STAGE (viewport-base.css, unmodified) === */
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+
+/* === LAYOUT: fixed 1920x1080 grids shared by both themes === */
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{padding:150px 110px 120px}
+.chrome{position:absolute;left:110px;right:110px;top:52px;display:flex;justify-content:space-between;align-items:center}
+.shot .body,.phones .body,.pwa .body{height:100%}
+.slide.shot,.slide.phones,.slide.pwa{display:grid;grid-template-columns:700px 1fr;gap:60px;align-items:center}
+.slide.shot.flip{grid-template-columns:1fr 700px}
+.slide.shot.flip .txt{order:2}
+.slide.shot .media,.slide.pwa .media{position:relative;display:flex;align-items:center;justify-content:center}
+.slide.shot .frame img{width:100%;display:block}
+.slide.shot .frame{width:100%}
+.slide.shot.duo .media{display:block;height:640px}
+.slide.shot.duo .frame:not(.phone){position:absolute;left:0;top:30px;width:960px}
+.slide.shot.duo .frame.phone{position:absolute;right:0;bottom:-20px;width:290px}
+.slide.phones .media{display:flex;gap:34px;align-items:center;justify-content:center}
+.slide.phones .frame.phone{width:300px}
+.slide.pwa .frame{width:100%;max-height:760px;overflow:hidden}.slide.pwa .frame img{height:760px;object-fit:cover;object-position:top}
+.slide.pwa .icon{position:absolute;right:20px;bottom:-30px;width:190px;height:190px;border-radius:40px}
+.frame img{display:block;width:100%}
+.slide.split,.slide.arch,.slide.stats{display:flex;flex-direction:column;justify-content:center;gap:56px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.slide.statement,.slide.closing,.slide.title{display:flex;flex-direction:column;justify-content:center}
+.slide.cards,.slide.compare,.slide.wins{display:flex;flex-direction:column;justify-content:center;gap:54px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+.card{padding:30px 36px}
+.card .n{display:block}
+.compare{display:flex;flex-direction:column;gap:18px}
+.compare .head,.compare .row{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:10px}
+.compare .row{padding:20px 0}
+.lead{max-width:1250px;margin-top:56px}
+.foot{margin-top:30px}
+.nums.wins{grid-template-columns:repeat(4,1fr)}
+.big.sm{font-size:170px}
+.bl{list-style:none;display:flex;flex-direction:column;gap:22px;margin-top:36px}
+.bl li{position:relative;padding-left:34px}
+.tags{display:flex;gap:24px;margin-top:70px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.nums div{display:flex;flex-direction:column;gap:14px}
+.diagram{display:flex;flex-direction:column;gap:34px}
+.diagram .row{display:flex;align-items:center;gap:26px}
+.diagram .row.two{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.diagram .node{flex:1;padding:28px 30px;text-align:center}
+.diagram .node small{display:block;margin-top:10px}
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;top:14px;left:14px;z-index:10001;opacity:0;pointer-events:none;transition:opacity .3s;background:#fff;border:1px solid #888;border-radius:8px;padding:6px 10px;font:14px sans-serif}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.slide.visible .reveal{opacity:1;transform:none}
+[contenteditable=true]{outline:2px dashed rgba(0,120,255,.6);outline-offset:6px}
+
+</style>
+<style>.back-list{position:fixed;top:12px;left:12px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:rgba(15,23,42,.78);color:#fff;text-decoration:none;font:600 14px/1 system-ui,sans-serif}.back-list:hover{background:rgba(15,23,42,.92)}</style></head>
+<body><a class="back-list" href="../" aria-label="Kembali ke daftar proyek">&larr; Daftar proyek</a>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+<section class="slide title" data-surface="plain" aria-label="Slide 1">
+
+<div class="tape t1"></div><div class="tape t2"></div><div class="wo reveal">SVC-20261206-001</div><h1 class="reveal">Auto<em>Flow</em></h1><p class="sub reveal">Dari Excel manual ke satu sistem: kasir, stok, keuangan, dan gaji.</p><img class="logo reveal" src="assets/logo.png" alt="Logo Mawas Perdana"><div class="stub reveal"><div><b>BENGKEL</b>Mawas Perdana</div><div><b>TANGGAL</b>06 Des 2026</div></div>
+</section>
+<section class="slide statement" data-surface="dark" aria-label="Slide 2">
+<div class="chrome"><span class="eyebrow">Latar belakang</span><span class="pg"></span></div>
+<h2 class="big reveal">Pembukuan<br>masih di<br>Excel.</h2><p class="lead reveal">Semua dicatat manual, satu per satu, oleh orang yang sama sibuknya dengan pekerjaan bengkel.</p>
+</section>
+<section class="slide cards" data-surface="plain" aria-label="Slide 3">
+<div class="chrome"><span class="eyebrow">Masalah</span><span class="pg"></span></div>
+<h2 class="reveal">Empat masalah yang berulang tiap bulan.</h2><div class="grid4"><div class="card reveal"><span class="n">01</span><h3>Arus kas sulit dilacak</h3><p>Uang masuk dan keluar tersebar di banyak lembar, jadi kondisi kas hari ini baru ketahuan belakangan.</p></div><div class="card reveal"><span class="n">02</span><h3>Kurang transparan</h3><p>Sulit memastikan siapa mengubah angka apa, dan kapan.</p></div><div class="card reveal"><span class="n">03</span><h3>Komisi dihitung berulang</h3><p>Setiap periode dihitung ulang dengan tangan untuk setiap karyawan.</p></div><div class="card reveal"><span class="n">04</span><h3>Rawan human error</h3><p>Input manual membuat angka beda antar file, dan konsistensi sulit dijaga.</p></div></div>
+</section>
+<section class="slide statement" data-surface="accent" aria-label="Slide 4">
+<div class="chrome"><span class="eyebrow">Masalah</span><span class="pg"></span></div>
+<h2 class="big sm reveal">Pelanggan sulit<br>memantau<br>pekerjaannya.</h2><p class="lead reveal">Tidak ada cara mandiri untuk tahu status kendaraan atau melihat tagihan. Keterlacakan seharusnya hak pelanggan.</p>
+</section>
+<section class="slide compare" data-surface="plain" aria-label="Slide 5">
+<div class="chrome"><span class="eyebrow">Solusi</span><span class="pg"></span></div>
+<h2 class="reveal">Dari Excel manual ke satu sistem.</h2><div class="compare"><div class="head reveal"><span>Sebelumnya</span><span></span><span>Dengan AutoFlow</span></div><div class="row reveal"><span class="from">Pembukuan manual di Excel</span><span class="to-ar">→</span><span class="to">Satu sumber data untuk semua modul</span></div><div class="row reveal"><span class="from">Komisi dihitung dengan tangan</span><span class="to-ar">→</span><span class="to">Komisi dihitung otomatis oleh engine</span></div><div class="row reveal"><span class="from">Kas tersebar di banyak lembar</span><span class="to-ar">→</span><span class="to">Arus kas dan tutup buku harian</span></div><div class="row reveal"><span class="from">Perubahan tanpa jejak</span><span class="to-ar">→</span><span class="to">Audit log dan izin per peran</span></div><div class="row reveal"><span class="from">Pelanggan menunggu kabar</span><span class="to-ar">→</span><span class="to">Pelanggan melacak lewat struk</span></div></div>
+</section>
+<section class="slide statement" data-surface="accent" aria-label="Slide 6">
+<div class="chrome"><span class="eyebrow">Gambaran</span><span class="pg"></span></div>
+<h2 class="big reveal">Satu bengkel.<br>Tiga layar.<br>Satu data.</h2><div class="tags reveal"><span>Landing Page</span><span>Dashboard Staff</span><span>Portal Karyawan</span></div>
+</section>
+<section class="slide shot duo" data-surface="plain" aria-label="Slide 7">
+<div class="chrome"><span class="eyebrow">01 · Landing Page</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Pelanggan cek harga sebelum datang.</h2><ul class="bl"><li class="reveal">Katalog 165 produk dengan harga jual tercatat</li><li class="reveal">Tarif cuci tertulis, selalu sama dengan kasir</li><li class="reveal">Servis dan body repair lewat WhatsApp</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/landing-home-desktop.webp" alt="Landing page di desktop"></figure><figure class="frame phone reveal"><img src="assets/landing-home-mobile.webp" alt="Landing page di ponsel"></figure></div>
+</section>
+<section class="slide split" data-surface="plain" aria-label="Slide 8">
+<div class="chrome"><span class="eyebrow">01 · Landing Page</span><span class="pg"></span></div>
+<h2 class="reveal">Pelanggan memantau pekerjaannya sendiri.</h2><div class="cols"><div class="col reveal"><code>/lacak/{token}</code><h3>Pelacakan</h3><p>Pelanggan memindai struk dan melihat status pekerjaan. Tanpa login, tanpa nominal.</p></div><div class="col reveal"><code>/invoice/{token}</code><h3>Invoice</h3><p>Tagihan yang dibagikan ke pelanggan. Nominal tampil karena dokumennya memang tentang uang.</p></div></div><p class="note reveal">Token 16 karakter acak, tidak bisa ditebak dari plat atau nama.</p>
+</section>
+<section class="slide shot" data-surface="plain" aria-label="Slide 9">
+<div class="chrome"><span class="eyebrow">02 · Dashboard Staff</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Owner melihat kondisi bengkel sekilas.</h2><ul class="bl"><li class="reveal">Pendapatan, profit, arus kas, tagihan, payroll</li><li class="reveal">Daftar hal yang perlu perhatian</li><li class="reveal">Hari ditutup 17:30, angkanya final</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/admin-desktop-dashboard.webp" alt="Dashboard owner"></figure></div>
+</section>
+<section class="slide shot flip" data-surface="plain" aria-label="Slide 10">
+<div class="chrome"><span class="eyebrow">02 · Dashboard Staff</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Kasir untuk lima jenis transaksi.</h2><ul class="bl"><li class="reveal">Cuci mobil, cuci motor, servis, barang, DICO</li><li class="reveal">Pelanggan dan kendaraan dicari langsung</li><li class="reveal">Pintasan F2, F3, F4 untuk kasir cepat</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/admin-desktop-pos.webp" alt="Halaman POS"></figure></div>
+</section>
+<section class="slide shot" data-surface="plain" aria-label="Slide 11">
+<div class="chrome"><span class="eyebrow">02 · Dashboard Staff</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Setiap pekerjaan punya nomor dan jejak.</h2><ul class="bl"><li class="reveal">Format SVC-20261003-001, urut per hari</li><li class="reveal">Koreksi invoice wajib beralasan</li><li class="reveal">Pembatalan dan pembayaran tercatat</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/admin-desktop-work-order-detail.webp" alt="Detail work order"></figure></div>
+</section>
+<section class="slide shot flip" data-surface="plain" aria-label="Slide 12">
+<div class="chrome"><span class="eyebrow">02 · Dashboard Staff</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Stok tidak pernah diubah langsung.</h2><ul class="bl"><li class="reveal">Setiap perubahan menjadi catatan pergerakan</li><li class="reveal">Lapisan biaya menjaga harga pokok</li><li class="reveal">Peringatan stok rendah tiap pukul 07:00</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/admin-desktop-stock-movements.webp" alt="Pergerakan stok"></figure></div>
+</section>
+<section class="slide shot" data-surface="plain" aria-label="Slide 13">
+<div class="chrome"><span class="eyebrow">02 · Dashboard Staff</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Uang masuk dan keluar terkunci per hari.</h2><ul class="bl"><li class="reveal">Tutup buku harian, buka ulang tercatat di audit</li><li class="reveal">Piutang, hutang, dan mitra supplier</li><li class="reveal">Laporan bulanan: PDF dan Excel</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/admin-desktop-cash-flow.webp" alt="Arus kas"></figure></div>
+</section>
+<section class="slide shot flip" data-surface="plain" aria-label="Slide 14">
+<div class="chrome"><span class="eyebrow">02 · Dashboard Staff</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Komisi dihitung otomatis, gaji tinggal disetujui.</h2><ul class="bl"><li class="reveal">Persentase komisi diatur owner dari layar</li><li class="reveal">Kompensasi, bonus, potongan, dan kasbon</li><li class="reveal">Periode dibekukan sebelum dibayar</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/admin-desktop-payroll-detail.webp" alt="Detail slip gaji"></figure></div>
+</section>
+<section class="slide phones" data-surface="accent" aria-label="Slide 15">
+<div class="chrome"><span class="eyebrow">03 · Portal Karyawan</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Karyawan hanya melihat miliknya.</h2><ul class="bl"><li class="reveal">Absen masuk dan pulang dengan lokasi</li><li class="reveal">Kinerja dan penghasilan per hari</li><li class="reveal">Slip gaji enam bulan terakhir</li></ul></div><div class="media"><figure class="frame phone reveal"><img src="assets/employee-mobile-home.webp" alt="Beranda karyawan"></figure><figure class="frame phone reveal"><img src="assets/employee-mobile-attendance.webp" alt="Absen karyawan"></figure><figure class="frame phone reveal"><img src="assets/employee-mobile-payslip.webp" alt="Slip gaji karyawan"></figure></div>
+</section>
+<section class="slide pwa" data-surface="plain" aria-label="Slide 16">
+<div class="chrome"><span class="eyebrow">03 · Portal Karyawan</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Dipasang di layar utama.</h2><ul class="bl"><li class="reveal">Layar penuh, ikon sendiri</li><li class="reveal">Pintasan: Work Order, Kasir, Absensi</li><li class="reveal">Tanpa service worker, demi data gaji yang aman</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/pwa-manifest.webp" alt="Manifest PWA"></figure><img class="icon reveal" src="assets/pwa-icon.png" alt="Ikon aplikasi"></div>
+</section>
+<section class="slide shot flip" data-surface="plain" aria-label="Slide 17">
+<div class="chrome"><span class="eyebrow">04 · Kendali</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">10 peran, 33 izin, diatur owner.</h2><ul class="bl"><li class="reveal">Matriks izin bisa diedit dari layar</li><li class="reveal">Izin per orang untuk kasus khusus</li><li class="reveal">Audit log mencatat hari yang dibuka ulang</li></ul></div><div class="media"><figure class="frame reveal"><img src="assets/admin-desktop-roles.webp" alt="Peran dan izin"></figure></div>
+</section>
+<section class="slide arch" data-surface="dark" aria-label="Slide 18">
+<div class="chrome"><span class="eyebrow">05 · Arsitektur</span><span class="pg"></span></div>
+<h2 class="reveal">Satu aplikasi, enam container.</h2><div class="diagram reveal"><div class="row"><div class="node">Browser<br><small>Landing · Dashboard · PWA</small></div><span class="ar">→</span><div class="node">nginx<br><small>container web</small></div><span class="ar">→</span><div class="node hot">PHP-FPM 8.4<br><small>Laravel 13 · Inertia 3 · Vue 3</small></div></div><div class="row two"><div class="node">MySQL 8.4<br><small>data transaksi</small></div><div class="node">Redis 7<br><small>cache 5 menit · antrean</small></div><div class="node">queue worker<br><small>komisi, notifikasi, backup</small></div><div class="node">scheduler<br><small>6 tugas otomatis, zona WITA</small></div></div></div><p class="note reveal">Dev lewat Laravel Sail, produksi lewat Docker Compose. Backup database tiap Minggu.</p>
+</section>
+<section class="slide stats" data-surface="accent" aria-label="Slide 19">
+<div class="chrome"><span class="eyebrow">06 · Skala</span><span class="pg"></span></div>
+<h2 class="reveal">Dibangun dalam dua bulan.</h2><div class="nums"><div class="reveal"><b>46</b><span>model data</span></div><div class="reveal"><b>219</b><span>rute</span></div><div class="reveal"><b>320</b><span>berkas test</span></div><div class="reveal"><b>1.160</b><span>commit sejak 3 Okt 2026</span></div></div>
+</section>
+<section class="slide wins" data-surface="accent" aria-label="Slide 20">
+<div class="chrome"><span class="eyebrow">Manfaat</span><span class="pg"></span></div>
+<h2 class="reveal">Yang didapat bengkel Anda.</h2><div class="nums wins"><div class="reveal"><b>Akurat</b><span>Satu data, tanpa input ganda dan selisih antar file</span></div><div class="reveal"><b>Transparan</b><span>Setiap perubahan tercatat, setiap peran dibatasi</span></div><div class="reveal"><b>Hemat waktu</b><span>Komisi dan laporan tidak lagi dihitung ulang manual</span></div><div class="reveal"><b>Terlacak</b><span>Pelanggan memantau pekerjaannya sendiri</span></div></div>
+</section>
+<section class="slide split" data-surface="plain" aria-label="Slide 21">
+<div class="chrome"><span class="eyebrow">07 · Status</span><span class="pg"></span></div>
+<h2 class="reveal">Sudah berjalan hari ini, dan arah berikutnya.</h2><div class="cols"><div class="col reveal"><code>SUDAH JALAN</code><ul class="bl"><li class="reveal">Kasir, work order, stok</li><li class="reveal">Keuangan, komisi, gaji</li><li class="reveal">Landing, portal karyawan, PWA</li></ul></div><div class="col reveal"><code>BERIKUTNYA</code><ul class="bl"><li class="reveal">TLS dan domain produksi</li><li class="reveal">Notifikasi email dan WhatsApp</li><li class="reveal">API terautentikasi untuk pihak luar</li></ul></div></div>
+</section>
+<section class="slide closing" data-surface="accent" aria-label="Slide 22">
+
+<div class="tape t1"></div><div class="tape t2"></div><h1 class="reveal">Mari<br>mulai.</h1><p class="sub reveal">Diskusikan AutoFlow untuk bengkel Anda</p><p class="foot reveal">AutoFlow · Bengkel Mawas Perdana · Desember 2026</p>
+</section>
+<div class="progress" id="progress"></div>
+</main>
+</div>
+<div class="edit-hotzone"></div><button class="edit-toggle" id="editToggle" title="Edit mode (E)">Edit</button>
+<script>
+/* === SLIDE CONTROLLER ===
+   Keyboard (arrows, space, PageUp/Down, Home/End), swipe, wheel. Chrome stays outside slide design. */
+class Deck {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.bar = document.getElementById('progress');
+    this.i = 0;
+    this.scale(); addEventListener('resize', () => this.scale());
+    /* Stagger each slide's .reveal children so they arrive in reading order */
+    this.slides.forEach(s => s.querySelectorAll('.reveal').forEach((el, n) => el.style.transitionDelay = (0.12 + n * 0.09) + 's'));
+    addEventListener('keydown', e => this.key(e));
+    let x0 = null;
+    addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) this.go(this.i + (d < 0 ? 1 : -1)); x0 = null; });
+    let lock = false;
+    addEventListener('wheel', e => { if (lock || Math.abs(e.deltaY) < 30) return; lock = true; this.go(this.i + (e.deltaY > 0 ? 1 : -1)); setTimeout(() => lock = false, 700); }, { passive: true });
+    const h = parseInt(location.hash.slice(1), 10); this.go(isNaN(h) ? 0 : h - 1);
+  }
+  scale() {
+    const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+    this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+  }
+  key(e) {
+    if (e.target.isContentEditable) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.go(this.i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.go(this.i - 1); }
+    else if (e.key === 'Home') this.go(0); else if (e.key === 'End') this.go(this.slides.length - 1);
+  }
+  go(n) {
+    this.i = Math.max(0, Math.min(n, this.slides.length - 1));
+    this.slides.forEach((s, k) => { s.classList.toggle('active', k === this.i); s.classList.toggle('visible', k === this.i); });
+    this.bar.style.width = ((this.i + 1) / this.slides.length * 100) + '%';
+    document.querySelectorAll('.pg').forEach(p => p.textContent = String(this.i + 1).padStart(2, '0') + ' / ' + String(this.slides.length).padStart(2, '0'));
+    history.replaceState(null, '', '#' + (this.i + 1));
+  }
+}
+window.deck = new Deck();
+
+/* === INLINE EDITING ===
+   Press E (or hover the top-left corner) to edit text in place. Ctrl+S downloads the edited file. */
+(function () {
+  const sel = 'h1,h2,h3,p,li,.tags span,code,.note';
+  let on = false;
+  const btn = document.getElementById('editToggle'), zone = document.querySelector('.edit-hotzone');
+  let t = null;
+  function toggle() {
+    on = !on; btn.classList.toggle('active', on);
+    document.querySelectorAll(sel).forEach(el => on ? el.setAttribute('contenteditable', 'true') : el.removeAttribute('contenteditable'));
+  }
+  zone.addEventListener('mouseenter', () => { clearTimeout(t); btn.classList.add('show'); });
+  zone.addEventListener('mouseleave', () => { t = setTimeout(() => { if (!on) btn.classList.remove('show'); }, 400); });
+  btn.addEventListener('mouseenter', () => clearTimeout(t));
+  btn.addEventListener('mouseleave', () => { t = setTimeout(() => { if (!on) btn.classList.remove('show'); }, 400); });
+  btn.addEventListener('click', toggle); zone.addEventListener('click', toggle);
+  addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) toggle();
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      const was = on; if (on) toggle();
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      a.download = location.pathname.split('/').pop() || 'deck.html'; a.click(); if (was) toggle();
+    }
+  });
+})();
+</script>
+</body>
+</html>
