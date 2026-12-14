@@ -253,7 +253,7 @@ svg {
 [contenteditable=true]{outline:2px dashed rgba(0,120,255,.6);outline-offset:6px}
 
 </style>
-<style>.back-list{position:fixed;top:12px;left:12px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:rgba(15,23,42,.78);color:#fff;text-decoration:none;font:600 14px/1 system-ui,sans-serif}.back-list:hover{background:rgba(15,23,42,.92)}</style></head>
+<style>.back-list{position:fixed;top:12px;left:12px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:rgba(15,23,42,.78);color:#fff;text-decoration:none;font:600 14px/1 system-ui,sans-serif}.back-list:hover{background:rgba(15,23,42,.92)}</style><style>.rotate-hint{display:none}@media (orientation:portrait) and (max-width:900px){.rotate-hint{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,.92);color:#fff;font:500 14px/1.4 system-ui,sans-serif}.rotate-hint button{margin-left:auto;min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:transparent;color:#fff;font:600 14px system-ui,sans-serif}.rotate-hint.hidden{display:none}}</style></head>
 <body><a class="back-list" href="../" aria-label="Kembali ke daftar proyek">&larr; Daftar proyek</a>
 <div class="deck-viewport">
 <main class="deck-stage" id="deckStage">
@@ -417,5 +417,5 @@ window.deck = new Deck();
   });
 })();
 </script>
-</body>
+<div class="rotate-hint" role="status"><span>Paling nyaman dibuka di layar PC. Di HP, putar ke mode landscape agar slide tampil lebih besar.</span><button type="button" onclick="this.parentNode.classList.add('hidden')">Tutup</button></div></body>
 </html>
