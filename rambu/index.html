@@ -256,6 +256,22 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
 .card .roles span{color:var(--ink2);font-family:var(--sans)}
 .card .pw{background:var(--ink);color:var(--gold);padding:14px 30px;font-size:28px;font-weight:600}
 
+/* Kenapa bernama Rambu */
+.s-name{display:grid;grid-template-columns:760px 1fr;gap:70px;align-items:center}
+.s-name h2{font-size:96px}
+.s-name .lead{font-size:34px;line-height:1.4;margin-top:34px}
+.s-name .lead + .lead{margin-top:20px}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.sign{border:4px solid var(--ink);background:#fff;display:flex;flex-direction:column;box-shadow:10px 10px 0 var(--ink)}
+.sign .lamp{display:flex;justify-content:center;align-items:center;padding:34px 0 30px;border-bottom:4px solid var(--ink)}
+.sign .lamp i{width:170px;height:170px;border-radius:50%;border:6px solid var(--ink)}
+.sign .bd{padding:24px 26px 30px}
+.sign h3{font-size:64px;margin-bottom:14px}
+.sign p{font-size:28px;line-height:1.36}
+.sign.g .lamp{background:var(--ok-bg)}.sign.g .lamp i{background:#16a34a}.sign.g h3{color:var(--ok)}
+.sign.y .lamp{background:var(--warn-bg)}.sign.y .lamp i{background:#d97706}.sign.y h3{color:var(--warn)}
+.sign.r .lamp{background:var(--bad-bg)}.sign.r .lamp i{background:#dc2626}.sign.r h3{color:var(--bad)}
+
 /* Animasi masuk berurutan */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
 .slide.visible .reveal{opacity:1;transform:none}
@@ -309,6 +325,22 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
 <h1 class="reveal">Ram<em>bu</em></h1>
 <p class="sub reveal">Rambu adalah penanda: siapa yang siap, dan boleh bekerja.</p>
 <div class="stub reveal"><div><b>Untuk</b>Departemen HSSER</div><div><b>PT Vale Indonesia Tbk</b>Sorowako</div></div>
+</section>
+
+<!-- === KENAPA BERNAMA RAMBU === -->
+<section class="slide s-name" data-surface="plain" aria-label="Kenapa bernama Rambu">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Kenapa bernama Rambu</span><span class="pg"></span></div>
+<div>
+  <h2 class="reveal">Papan yang memberi tahu <em>boleh</em> atau belum.</h2>
+  <p class="lead reveal">Rambu adalah penanda keselamatan. Papan di lapangan memberi tahu apa yang boleh dan tidak boleh dilakukan.</p>
+  <p class="lead reveal">Rambu, aplikasinya, memberi tahu hal yang sama tentang orang: siapa yang siap dan boleh bekerja.</p>
+</div>
+<div class="signs">
+  <div class="sign g reveal"><div class="lamp"><i></i></div><div class="bd"><h3>Hijau</h3><p>Training dan lisensi berlaku. Siap bekerja.</p></div></div>
+  <div class="sign y reveal"><div class="lamp"><i></i></div><div class="bd"><h3>Kuning</h3><p>Lisensi akan habis, atau masih di daftar tunggu.</p></div></div>
+  <div class="sign r reveal"><div class="lamp"><i></i></div><div class="bd"><h3>Merah</h3><p>Belum memenuhi syarat, atau lisensi sudah kedaluwarsa.</p></div></div>
+</div>
 </section>
 
 <!-- === PEMBUKA BERNOMOR === -->
