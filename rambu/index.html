@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rambu · Pitch (Training EHS Kontraktor, HSSER Vale)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* === TEMA "PAPAN RAMBU": palet dari logo Vale dan docs/design.md Rambu === */
+:root{
+  --stage-bg:#e9edf1;--slide-bg:#f8fafc;
+  --ink:#0f172a;--ink2:#475569;--line:#cbd5e1;
+  --teal:#00939a;--teal-deep:#007379;--teal-dark:#005b60;--teal-night:#00474c;--teal-tint:#e6f5f6;
+  --gold:#ecb833;--gold-tint:#fef6df;--gold-text:#8a5e00;--gray:#77787b;
+  --ok:#166534;--ok-bg:#dcfce7;--warn:#92400e;--warn-bg:#fef3c7;--bad:#b91c1c;--bad-bg:#fee2e2;
+  --display:'Big Shoulders Display','Barlow Condensed',sans-serif;
+  --sans:'Instrument Sans',sans-serif;
+}
+.slide{font-family:var(--sans);color:var(--ink);background:var(--slide-bg);font-variant-numeric:tabular-nums;
+  background-image:linear-gradient(rgba(15,23,42,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.035) 1px,transparent 1px);background-size:60px 60px}
+.slide[data-surface=night]{background-color:var(--teal-night);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:60px 60px;color:#fff}
+
+/* Pita peringatan diagonal tipis, atas dan bawah */
+.tape{position:absolute;left:0;right:0;height:16px;transform-origin:left;
+  background:repeating-linear-gradient(-45deg,var(--gold) 0 18px,var(--ink) 18px 36px);transform:scaleX(0);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.tape.t1{top:0}.tape.t2{bottom:0;transform-origin:right}
+.slide.visible .tape{transform:none}
+
+/* Kepala slide: penanda bagian + nomor halaman */
+.chrome{position:absolute;left:110px;right:110px;top:44px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.chrome .eyebrow{display:inline-flex;align-items:center;gap:16px;color:var(--teal-deep)}
+.chrome .eyebrow::before{content:'';width:18px;height:18px;background:var(--gold);border:3px solid var(--ink);transform:rotate(45deg)}
+.chrome .pg{color:var(--ink2);font-weight:600}
+.slide[data-surface=night] .chrome .eyebrow{color:#fff}
+.slide[data-surface=night] .chrome .pg{color:rgba(255,255,255,.75)}
+
+h1,h2,h3,.num{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.94;letter-spacing:.005em}
+h2{font-size:104px}
+h2 em,h1 em{font-style:normal;color:var(--teal-deep)}
+.slide[data-surface=night] h2 em{color:var(--gold)}
+h3{font-size:56px;line-height:1}
+p,li{font-size:32px;line-height:1.42}
+.lead{font-size:40px;line-height:1.38;max-width:1300px}
+.note{font-size:28px;color:var(--ink2)}
+.slide[data-surface=night] .note{color:rgba(255,255,255,.82)}
+.num{font-weight:900;line-height:.82}
+.mark{background:linear-gradient(transparent 58%,var(--gold) 58% 94%,transparent 94%)}
+
+/* Panel berbingkai tegas dengan strip judul seperti papan rambu */
+.panel{border:4px solid var(--ink);background:#fff;position:relative}
+.panel .hd{background:var(--ink);color:var(--gold);font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:10px 24px}
+.panel .bd{padding:26px 30px 30px}
+.tag{display:inline-block;background:var(--ink);color:var(--gold);font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:8px 22px}
+.tag.demo{position:absolute;right:-4px;top:-4px;font-size:22px;padding:6px 16px;z-index:3;background:var(--gold);color:var(--ink)}
+.bl{list-style:none;display:flex;flex-direction:column;gap:22px;margin-top:40px}
+.bl li{position:relative;padding-left:42px}
+.bl li::before{content:'';position:absolute;left:0;top:.5em;width:20px;height:20px;background:var(--gold);border:3px solid var(--ink);transform:rotate(45deg)}
+.slide[data-surface=night] .bl li::before{border-color:#fff}
+
+/* Bingkai screenshot */
+.frame{border:4px solid var(--ink);background:#fff;box-shadow:12px 12px 0 var(--gold);position:relative}
+.frame img{display:block;width:100%}
+.frame.phone{border-radius:34px;overflow:hidden;box-shadow:10px 10px 0 var(--ink)}
+.cap{font-size:26px;font-weight:600;color:var(--ink2);margin-top:22px;text-align:center}
+
+/* === FIXED 16:9 STAGE (viewport-base.css, tanpa perubahan) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls{display:none!important}
+  .reveal,.dot,.tape{opacity:1!important;transform:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}
+  .reveal,.dot{transform:none!important;transition-delay:0s!important}
+  .tape{transform:none!important}
+}
+
+/* === TATA LETAK 1920x1080 === */
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{padding:150px 110px 90px}
+.slide.col{display:flex;flex-direction:column;justify-content:center;gap:48px}
+
+/* Sampul */
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover .kicker{font-size:30px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--teal-deep);margin-bottom:24px}
+.cover h1{font-size:470px;line-height:.81;letter-spacing:.01em}
+.cover h1 em{color:var(--teal)}
+.cover .sub{font-size:48px;line-height:1.3;max-width:1150px;margin-top:56px;font-weight:500}
+.cover .plate{position:absolute;right:110px;top:100px;background:#fff;border:4px solid var(--ink);padding:22px 34px;box-shadow:10px 10px 0 var(--gold)}
+.cover .plate img{display:block;width:330px}
+.cover .stub{position:absolute;right:110px;bottom:120px;border-left:6px solid var(--gold);padding-left:30px;font-size:30px;line-height:1.6;font-weight:500}
+.cover .stub b{display:block;font-size:24px;letter-spacing:.2em;color:var(--teal-deep);text-transform:uppercase}
+
+/* Pembuka bernomor */
+.s-big{display:grid;grid-template-columns:1fr 720px;gap:70px;align-items:center}
+.s-big .hero{display:flex;align-items:flex-end;gap:36px}
+.s-big .hero .num{font-size:620px;color:var(--ink);letter-spacing:-.02em}
+.s-big .hero .of{font-family:var(--display);font-weight:800;font-size:150px;line-height:.9;text-transform:uppercase;padding-bottom:36px}
+.s-big .hero .of small{display:block;font-size:60px;font-weight:700;color:var(--teal-deep)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;width:720px}
+.dot{aspect-ratio:1;background:#fff;border:3px solid var(--ink);opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.16,1,.3,1);transition-delay:calc(.25s + var(--i)*9ms)}
+.dot.x{background:var(--gold)}
+.slide.visible .dot{opacity:1;transform:none}
+.s-big .facts{margin-top:30px}
+.s-big .facts p{font-size:32px}
+.legend{display:flex;gap:30px;margin-top:22px;font-size:26px;font-weight:600;color:var(--ink2)}
+.legend i{display:inline-block;width:24px;height:24px;border:3px solid var(--ink);vertical-align:-4px;margin-right:10px;background:#fff}
+.legend i.x{background:var(--gold)}
+
+/* Satu berkas Excel */
+.s-excel{display:grid;grid-template-columns:760px 1fr;gap:80px;align-items:center}
+.sheet{border:4px solid var(--ink);background:#fff}
+.sheet .bar{background:#e2e8f0;border-bottom:4px solid var(--ink);padding:14px 24px;font-size:26px;font-weight:700;letter-spacing:.04em}
+.tabs{display:flex;flex-wrap:wrap;gap:14px;padding:30px 30px 10px}
+.tabs span{font-size:28px;font-weight:600;border:3px solid var(--ink);padding:10px 22px;background:#fff;letter-spacing:.03em}
+.tabs span.hot{background:var(--gold)}
+.retype{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 30px 34px}
+.retype div{border:3px dashed var(--ink2);padding:18px 10px;text-align:center}
+.retype b{display:block;font-family:var(--display);font-weight:900;font-size:76px;line-height:1}
+.retype small{display:block;font-size:24px;color:var(--ink2);font-weight:600}
+
+/* Empat temuan */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:34px 44px}
+.grid4 .panel{display:grid;grid-template-columns:330px 1fr;align-items:stretch}
+.grid4 .big{display:flex;flex-direction:column;justify-content:center;padding:18px 24px;border-right:4px solid var(--ink);background:var(--gold-tint)}
+.grid4 .big .num{font-size:130px}
+.grid4 .big .num.w{font-size:92px;line-height:.95}
+.grid4 .big small{font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);margin-top:12px}
+.grid4 .txt{padding:22px 28px}
+.grid4 .txt h3{font-size:44px;margin-bottom:10px}
+.grid4 .txt p{font-size:28px;line-height:1.4}
+
+/* Akibat */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.cols3 .panel .bd{padding:30px 32px 34px}
+.cols3 h3{font-size:68px;margin-bottom:18px}
+.cols3 p{font-size:32px}
+
+/* Pemandu */
+.s-guide h2.mega{font-size:300px;line-height:.82}
+.s-guide .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px}
+.s-guide .step{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:24px;padding:22px 28px;background:#fff;border:4px solid var(--ink)}
+.s-guide .step .n{font-family:var(--display);font-weight:900;font-size:110px;line-height:.9;color:var(--teal)}
+.s-guide .step h3{font-size:58px}
+.s-guide .step p{font-size:28px;line-height:1.3;color:var(--ink2)}
+.s-guide .top{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:end}
+
+/* Slide dengan screenshot */
+.s-shot{display:grid;grid-template-columns:660px 1fr;gap:70px;align-items:center}
+.s-shot.flip{grid-template-columns:1fr 660px}
+.s-shot.flip .txt{order:2}
+.s-shot h2{font-size:88px}
+.media{position:relative;height:800px}
+.duo .frame.a{position:absolute;left:0;top:10px;width:820px}
+.duo .frame.b{position:absolute;right:20px;bottom:10px;width:700px}
+.flip .duo .frame.a{left:auto;right:0}
+.flip .duo .frame.b{right:auto;left:10px}
+
+/* Hadir */
+.s-attend{display:grid;grid-template-columns:1fr 760px;gap:60px;align-items:center}
+.steps{display:flex;flex-direction:column;gap:20px;margin-top:36px}
+.steps .st{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:22px;background:#fff;border:4px solid var(--ink);padding:14px 24px}
+.steps .st b{font-family:var(--display);font-weight:900;font-size:68px;line-height:1;color:var(--teal)}
+.steps .st span{font-size:32px;font-weight:600;line-height:1.24}
+.steps .st.end{background:var(--gold-tint)}
+.phones{display:flex;gap:40px;justify-content:center;align-items:flex-start}
+.phones .ph{width:350px}
+.phones .ph .frame{overflow:hidden}
+
+/* Data bersih */
+.s-clean{display:grid;grid-template-columns:830px 1fr;gap:64px;align-items:center}
+.s-clean h2{font-size:84px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.nums .t{border:4px solid var(--ink);background:#fff;padding:16px 24px 18px}
+.nums .t.wide{grid-column:span 2;background:var(--gold-tint)}
+.nums .t b{display:block;font-family:var(--display);font-weight:900;font-size:104px;line-height:.9;color:var(--teal-deep)}
+.nums .t.wide b{color:var(--ink)}
+.nums .t span{display:block;font-size:28px;font-weight:600;line-height:1.24;margin-top:8px}
+
+/* Lisensi dan paspor */
+.s-pass{display:grid;grid-template-columns:600px 1fr;gap:56px;align-items:center}
+.s-pass h2{font-size:84px}
+.pp{display:flex;gap:34px;justify-content:flex-end}
+.pp .ph{width:318px}
+.badge{display:inline-block;font-size:26px;font-weight:700;padding:6px 18px;border:3px solid;margin-top:20px}
+.badge.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
+.badge.bad{color:var(--bad);background:var(--bad-bg);border-color:var(--bad)}
+.badge.go{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
+.pp .ph{text-align:center}
+
+/* Titik balik */
+.s-turn h2{font-size:100px}
+.cmp{display:flex;flex-direction:column}
+.cmp .hd,.cmp .r{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:10px}
+.cmp .hd{font-size:26px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-bottom:16px}
+.cmp .r{border-top:3px solid rgba(255,255,255,.56);padding:22px 0;font-size:36px;line-height:1.24}
+.cmp .from{color:rgba(255,255,255,.78)}
+.cmp .ar{font-size:60px;color:var(--gold);text-align:center;font-weight:700}
+.cmp .to{font-weight:600}
+
+/* Bukti */
+.s-proof .three{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:44px}
+.s-proof .panel .bd{padding:26px 32px 34px}
+.s-proof .num{font-size:300px;color:var(--teal-deep)}
+.s-proof .num small{font-size:120px;color:var(--ink);margin-left:16px;letter-spacing:0}
+.s-proof .panel p{font-size:30px;margin-top:20px}
+.s-proof .two{display:flex;align-items:flex-end;gap:10px}
+.s-proof .two div{flex:1}
+.s-proof .two .num{font-size:230px}
+.s-proof .two .num.js{color:var(--teal)}
+.s-proof .two span{display:block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-top:12px}
+
+/* Belum selesai */
+.s-todo .grid4 .panel{grid-template-columns:300px 1fr}
+.s-todo .grid4 .big{background:#fff}
+.s-todo .grid4 .big .num{color:var(--ink)}
+.s-todo .grid4 .big .num.w{font-size:76px}
+.s-todo .grid4 .big small{color:var(--bad)}
+.s-todo .panel .hd{background:var(--gold);color:var(--ink)}
+
+/* Langkah berikut */
+.s-next .stairs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;align-items:end}
+.s-next .stair{border:4px solid var(--ink);background:#fff;padding:0}
+.s-next .stair:nth-child(1){margin-bottom:0}
+.s-next .stair .n{font-family:var(--display);font-weight:900;font-size:240px;line-height:.82;color:var(--gold);-webkit-text-stroke:5px var(--ink);padding:26px 30px 0}
+.s-next .stair .bd{padding:6px 30px 34px}
+.s-next .stair h3{font-size:62px;margin-bottom:14px}
+.s-next .stair p{font-size:30px;line-height:1.4}
+.s-next .stair:nth-child(2) .n{padding-top:26px}
+
+/* Penutup */
+.s-close{display:grid;grid-template-columns:1fr 760px;gap:80px;align-items:center}
+.s-close h1{font-size:330px;line-height:.82}
+.s-close .sub{font-size:44px;margin-top:40px;line-height:1.3;max-width:900px;font-weight:500}
+.card{border:4px solid var(--ink);background:#fff;box-shadow:12px 12px 0 var(--gold)}
+.card .qr{display:flex;gap:34px;padding:30px;align-items:center}
+.card .qr svg{width:250px;height:250px;flex:none;border:4px solid var(--ink)}
+.card .qr b{font-family:var(--display);font-size:44px;font-weight:800;text-transform:uppercase;display:block;line-height:1}
+.card .qr span{display:block;font-size:28px;font-weight:700;color:var(--teal-deep);word-break:break-all;margin-top:12px;line-height:1.2}
+.card .roles{border-top:4px solid var(--ink)}
+.card .roles div{display:grid;grid-template-columns:230px 1fr;padding:10px 30px;border-bottom:2px solid var(--line);font-size:28px}
+.card .roles div:last-child{border-bottom:0}
+.card .roles b{font-weight:700}
+.card .roles span{color:var(--ink2);font-family:var(--sans)}
+.card .pw{background:var(--ink);color:var(--gold);padding:14px 30px;font-size:28px;font-weight:600}
+
+/* Animasi masuk berurutan */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.slide.visible .reveal{opacity:1;transform:none}
+.progress{position:absolute;left:0;bottom:16px;height:8px;background:var(--teal);z-index:50;transition:width .4s}
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;top:14px;left:14px;z-index:10001;opacity:0;pointer-events:none;transition:opacity .3s;background:#fff;border:1px solid #888;border-radius:8px;padding:6px 10px;font:14px sans-serif}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+[contenteditable=true]{outline:2px dashed rgba(0,120,255,.6);outline-offset:6px}
+/* === SENSOR: blok redaksi dan cap DISENSOR === */
+.rd{display:inline-block;background:var(--ink);color:#334155;padding:.02em .16em 0;letter-spacing:.08em;line-height:1;font-style:normal;user-select:none}
+.stamp{position:absolute;right:26px;bottom:20px;transform:rotate(-7deg);border:5px solid var(--bad);color:var(--bad);font-family:var(--display);font-weight:900;font-size:60px;letter-spacing:.12em;text-transform:uppercase;padding:4px 20px 0;background:rgba(255,255,255,.88)}
+.s-big .hero .num .rd{padding:.04em .12em 0}
+.s-big{grid-template-columns:1fr 700px}
+.s-big .hero .num{font-size:480px}
+.s-big .hero .of{font-size:120px}
+.s-big .hero .of small{font-size:48px}
+.s-big .panel .bd{padding-bottom:90px}
+.grid4 .big .num .rd{font-size:1em}
+.nums .t b .rd{font-size:1em;color:#334155}
+.retype b .rd{font-size:1em}
+.s-todo .grid4 .panel{grid-template-columns:300px 1fr;grid-template-rows:auto 1fr}
+.s-todo .grid4 .panel .hd{grid-column:span 2}
+.s-todo .grid4 .big{border-right:4px solid var(--ink)}
+.s-close .card{margin-right:10px}
+/* penyesuaian setelah render */
+.chrome{top:66px}
+.s-big .panel .bd{padding-bottom:120px}
+.grid4 .big .num{font-size:96px}
+.grid4 .big .num.w{font-size:84px}
+.s-todo .grid4 .big .num.w{font-size:68px}
+.s-clean h2{font-size:76px}
+.nums{gap:18px;margin-top:30px}
+.nums .t{padding:12px 22px 14px}
+.nums .t b{font-size:80px}
+.nums .t span{font-size:28px}
+.s-next .stairs{align-items:stretch}
+.s-next .stair{display:flex;flex-direction:column}
+.s-next .stair .bd{margin-top:auto}
+.s-next .stair h3{min-height:124px}
+</style>
+<style>.back-list{position:fixed;top:12px;left:12px;z-index:9999;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:rgba(15,23,42,.78);color:#fff;text-decoration:none;font:600 14px/1 system-ui,sans-serif}.back-list:hover{background:rgba(15,23,42,.92)}</style><style>.rotate-hint{display:none}@media (orientation:portrait) and (max-width:900px){.rotate-hint{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,.92);color:#fff;font:500 14px/1.4 system-ui,sans-serif}.rotate-hint button{margin-left:auto;min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:transparent;color:#fff;font:600 14px system-ui,sans-serif}.rotate-hint.hidden{display:none}}</style></head>
+<body><a class="back-list" href="../" aria-label="Kembali ke daftar proyek">&larr; Daftar proyek</a>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- === SAMPUL === -->
+<section class="slide cover" data-surface="plain" aria-label="Sampul">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="plate reveal"><img src="assets/logo-vale.png" alt="Logo Vale"></div>
+<div class="kicker reveal">Registrasi dan analisis training EHS kontraktor</div>
+<h1 class="reveal">Ram<em>bu</em></h1>
+<p class="sub reveal">Rambu adalah penanda: siapa yang siap, dan boleh bekerja.</p>
+<div class="stub reveal"><div><b>Untuk</b>Departemen HSSER</div><div><b>PT Vale Indonesia Tbk</b>Sorowako</div></div>
+</section>
+
+<!-- === PEMBUKA BERNOMOR === -->
+<section class="slide s-big" data-surface="plain" aria-label="Pembuka">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Pembuka</span><span class="pg"></span></div>
+<div>
+  <div class="hero reveal"><span class="num"><span class="rd">XX</span></span><span class="of">dari 100<small>peserta terdaftar</small></span></div>
+  <h2 class="reveal" style="margin-top:34px">Duduk <em>kosong</em>, <br>tidak hadir.</h2>
+</div>
+<div class="panel reveal"><div class="hd">Dari Excel HSSER 2026</div><div class="bd">
+  <p>Sebagian kecil peserta yang terdaftar tidak datang ke kelas.</p>
+  <p style="margin-top:20px">Setiap kursi kosong adalah kursi yang tidak bisa dipakai orang lain.</p>
+  <p class="note" style="margin-top:26px">Angka asli disensor di versi publik ini. Angka lengkap disampaikan langsung saat presentasi.</p>
+</div><span class="stamp">Disensor</span></div>
+</section>
+
+<!-- === DUNIA SEKARANG === -->
+<section class="slide s-excel" data-surface="plain" aria-label="Dunia sekarang">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Hari ini</span><span class="pg"></span></div>
+<div><h2 class="reveal">Satu berkas Excel. <em>Banyak sheet.</em></h2>
+<p class="lead reveal" style="margin-top:40px">Angka yang sama diketik ulang di tiap sheet. Satu salah ketik menjalar ke dashboard, dan tidak ada yang tahu.</p></div>
+<div class="sheet reveal"><div class="bar">DASHBOARD - EHS TRAINING PERFORMANCE - CONTRACTOR - 2026.xlsx</div>
+<div class="tabs"><span class="hot">DASHBOARD</span><span>DATA PESERTA</span><span>ACTUAL Q1</span><span>ACTUAL Q2</span><span>ACTUAL Q3</span><span>ACTUAL Q4</span><span>TIDAK HADIR</span><span>REMEDIAL</span><span>LICENSE</span><span>SUMMARY</span></div>
+<div class="retype"><div><b><span class="rd">XXXX</span></b><small>diketik di sheet A</small></div><div><b><span class="rd">XXXX</span></b><small>diketik lagi di B</small></div><div><b><span class="rd">XXXX</span></b><small>dan di dashboard</small></div></div></div>
+</section>
+
+<!-- === MASALAH === -->
+<section class="slide col" data-surface="plain" aria-label="Masalah">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Masalah</span><span class="pg"></span></div>
+<h2 class="reveal" style="font-size:92px">Empat temuan <em>di Excel</em> kita sendiri.</h2>
+<div class="grid4">
+<div class="panel reveal"><div class="big"><span class="num"><span class="rd">XXXX</span></span><small>Disensor</small></div><div class="txt"><h3>Kursi kosong</h3><p>Peserta terdaftar yang tidak hadir, dalam beberapa bulan saja.</p></div></div>
+<div class="panel reveal"><div class="big"><span class="num"><span class="rd">XXX</span></span><small>Disensor</small></div><div class="txt"><h3>Tidak hadir berulang</h3><p>Orang yang sama tidak hadir dua kali atau lebih. Ada yang sampai enam kali.</p></div></div>
+<div class="panel reveal"><div class="big"><span class="num"><span class="rd">XXX</span></span><small>Disensor</small></div><div class="txt"><h3>Data kotor</h3><p>BN berformat salah, BN kosong, BN dengan nama berbeda, dan nama perusahaan ganda.</p></div></div>
+<div class="panel reveal"><div class="big"><span class="num w">Tanpa</span><small>Masa berlaku</small></div><div class="txt"><h3>Lisensi buta</h3><p>Tidak ada tanggal berlaku per orang. Siapa yang habis bulan depan, tidak ada yang bisa jawab.</p></div></div>
+</div>
+</section>
+
+<!-- === AKIBAT === -->
+<section class="slide col" data-surface="plain" aria-label="Akibat">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Akibat</span><span class="pg"></span></div>
+<h2 class="reveal">Yang <em>kita bayar</em> dari data seperti ini.</h2>
+<div class="cols3">
+<div class="panel reveal"><div class="hd">Akibat 1</div><div class="bd"><h3>Kursi terbuang</h3><p>Konsumsi sudah dipesan dan trainer sudah berdiri di depan kelas. Kursinya kosong.</p></div></div>
+<div class="panel reveal"><div class="hd">Akibat 2</div><div class="bd"><h3>Yang butuh, ditolak</h3><p>Kuota tampak penuh, padahal sebagian pesertanya tidak akan datang.</p></div></div>
+<div class="panel reveal"><div class="hd">Akibat 3</div><div class="bd"><h3>Lisensi lolos</h3><p>Pekerja bisa berada di lapangan dengan lisensi yang sudah habis, tanpa ada yang menyadarinya.</p></div></div>
+</div>
+<p class="note reveal">Kami tidak menaksir rupiahnya di sini. Angkanya baru bisa dipastikan dari data yang bersih.</p>
+</section>
+
+<!-- === PEMANDU + RENCANA === -->
+<section class="slide col s-guide" data-surface="plain" aria-label="Pemandu dan rencana">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Pemandu</span><span class="pg"></span></div>
+<div class="top"><h2 class="mega reveal">Ram<em>bu</em></h2>
+<p class="lead reveal">Satu basis data untuk seluruh training kontraktor. Tidak ada angka yang diketik dua kali.</p></div>
+<div class="row">
+<div class="step reveal"><span class="n">1</span><div><h3>Daftar</h3><p>PIC mendaftarkan pekerja langsung ke kelas.</p></div></div>
+<div class="step reveal"><span class="n">2</span><div><h3>Hadir</h3><p>Absensi lewat scan QR di pintu kelas.</p></div></div>
+<div class="step reveal"><span class="n">3</span><div><h3>Analisis</h3><p>Dashboard dihitung dari catatan itu sendiri.</p></div></div>
+</div>
+</section>
+
+<!-- === DAFTAR === -->
+<section class="slide s-shot" data-surface="plain" aria-label="Daftar">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">1 · Daftar</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Kontraktor mendaftar <em>sendiri.</em></h2>
+<ul class="bl"><li class="reveal">PIC memilih kelas, lalu mencentang pekerjanya</li><li class="reveal">Kuota dijaga sistem. Yang melebihi kuota masuk daftar tunggu</li><li class="reveal">Prasyarat dicek. Bawaan peringatan, bisa diatur memblokir</li><li class="reveal">Sertifikat yang masih berlaku tidak didaftarkan dua kali</li></ul></div>
+<div class="media duo"><figure class="frame a reveal"><img src="assets/registrasi-pic.webp" alt="Layar registrasi PIC: memilih pekerja untuk satu kelas, nama disensor"></figure><figure class="frame b reveal"><span class="tag demo">Data demo</span><img src="assets/daftar-tunggu.webp" alt="Kelas penuh dengan daftar tunggu otomatis, nama disensor"></figure></div>
+</section>
+
+<!-- === HADIR === -->
+<section class="slide s-attend" data-surface="plain" aria-label="Hadir">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">2 · Hadir</span><span class="pg"></span></div>
+<div><h2 class="reveal" style="font-size:92px">Hadir dicatat <em>di pintu kelas.</em></h2>
+<div class="steps">
+<div class="st reveal"><b>1</b><span>Trainer membuka kelas di HP</span></div>
+<div class="st reveal"><b>2</b><span>Memindai QR milik pekerja</span></div>
+<div class="st reveal"><b>3</b><span>Status berubah menjadi hadir</span></div>
+<div class="st reveal"><b>4</b><span>Kelas ditutup, hasil lulus atau remedial diisi</span></div>
+<div class="st end reveal"><b>5</b><span>Yang tidak dipindai otomatis tidak hadir. Remedial masuk daftar tunggu kelas berikutnya</span></div>
+</div></div>
+<div class="phones"><figure class="ph reveal"><div class="frame phone"><img src="assets/hp-scan-absensi.webp" alt="Layar HP trainer: pemindai QR absensi"></div><p class="cap">Scan absensi</p></figure><figure class="ph reveal"><div class="frame phone"><img src="assets/hp-hasil-trainer.webp" alt="Layar HP trainer: hasil lulus dan remedial, nama disensor"></div><p class="cap">Hasil peserta</p></figure></div>
+</section>
+
+<!-- === DATA BERSIH === -->
+<section class="slide s-clean" data-surface="plain" aria-label="Data bersih">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Data bersih</span><span class="pg"></span></div>
+<div><h2 class="reveal">Data lama masuk. <em>Yang ragu, diperiksa orang.</em></h2>
+<div class="nums">
+<div class="t wide reveal"><b><span class="rd">XXXXX</span></b><span>kelas dan peserta Januari sampai Mei 2026: hasil impor cocok dengan Excel</span></div>
+<div class="t reveal"><b><span class="rd">XXX</span></b><span>perusahaan</span></div>
+<div class="t reveal"><b><span class="rd">XXX</span></b><span>pekerja</span></div>
+<div class="t wide reveal"><b><span class="rd">XXX</span></b><span>baris menunggu tinjauan manusia, bukan ditebak sistem</span></div>
+</div></div>
+<figure class="frame reveal"><span class="tag demo">Data demo</span><img src="assets/tinjauan-impor.webp" alt="Antrean tinjauan impor, nama dan perusahaan disensor"></figure>
+</section>
+
+<!-- === ANALISIS === -->
+<section class="slide s-shot flip" data-surface="plain" aria-label="Analisis">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">3 · Analisis</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Angka <em>dihitung,</em> bukan diketik.</h2>
+<ul class="bl"><li class="reveal">Dashboard: kelas, peserta, tidak hadir, remedial</li><li class="reveal">Scorecard tiap kontraktor: kehadiran dan lulus pertama kali</li><li class="reveal">Biaya per kuartal dihitung otomatis</li><li class="reveal">Laporan bulanan PDF atau Excel, satu klik</li></ul></div>
+<div class="media duo"><figure class="frame a reveal"><span class="tag demo">Data demo</span><img src="assets/dashboard.webp" alt="Dashboard ringkasan, angka disensor"></figure><figure class="frame b reveal"><img src="assets/scorecard.webp" alt="Scorecard kontraktor, nama dan angka disensor"></figure></div>
+</section>
+
+<!-- === LISENSI DAN PASPOR === -->
+<section class="slide s-pass" data-surface="plain" aria-label="Lisensi dan paspor">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Lisensi dan paspor</span><span class="pg"></span></div>
+<div class="txt"><h2 class="reveal">Lisensi habis, <em>ketahuan sebelum</em> terlambat.</h2>
+<ul class="bl"><li class="reveal">Peringatan 90, 60, dan 30 hari ke PIC dan admin</li><li class="reveal">Paspor digital dibuka lewat QR, tanpa login</li><li class="reveal">Supervisor memindai: hijau boleh, merah tidak</li></ul></div>
+<div class="pp"><figure class="ph reveal"><div class="frame phone"><img src="assets/hp-paspor-hijau.webp" alt="Paspor digital berstatus hijau, nama disensor"></div><span class="badge ok">Hijau</span></figure><figure class="ph reveal"><div class="frame phone"><img src="assets/hp-paspor-merah.webp" alt="Paspor digital berstatus merah, nama disensor"></div><span class="badge bad">Merah</span></figure><figure class="ph reveal"><div class="frame phone"><img src="assets/hp-scan-supervisor.webp" alt="Hasil scan supervisor: memenuhi syarat, nama disensor"></div><span class="badge go">Boleh bekerja</span></figure></div>
+</section>
+
+<!-- === TITIK BALIK === -->
+<section class="slide col s-turn" data-surface="night" aria-label="Titik balik">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Titik balik</span><span class="pg"></span></div>
+<h2 class="reveal">Dari <em>mengetik ulang</em> ke satu catatan.</h2>
+<div class="cmp">
+<div class="hd reveal"><span>Sebelumnya</span><span></span><span>Dengan Rambu</span></div>
+<div class="r reveal"><span class="from">Peserta diketik di banyak sheet</span><span class="ar">→</span><span class="to">PIC mendaftar langsung, kuota dijaga sistem</span></div>
+<div class="r reveal"><span class="from">Tidak hadir baru ketahuan setelah kelas</span><span class="ar">→</span><span class="to">Scan QR di pintu, sisanya otomatis tidak hadir</span></div>
+<div class="r reveal"><span class="from">Angka dashboard diketik per sheet</span><span class="ar">→</span><span class="to">Dihitung dari catatan registrasi</span></div>
+<div class="r reveal"><span class="from">Lisensi tanpa tanggal berlaku</span><span class="ar">→</span><span class="to">Peringatan 90, 60, 30 hari</span></div>
+<div class="r reveal"><span class="from">Tumpukan kartu di lapangan</span><span class="ar">→</span><span class="to">Paspor QR, hijau atau merah</span></div>
+</div>
+</section>
+
+<!-- === BUKTI === -->
+<section class="slide col s-proof" data-surface="plain" aria-label="Bukti">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Bukti</span><span class="pg"></span></div>
+<h2 class="reveal">Sudah <em>dibangun</em> dan diuji.</h2>
+<div class="three">
+<div class="panel reveal"><div class="hd">Tiket</div><div class="bd"><span class="num">32</span><p>tiket pekerjaan, semuanya selesai</p></div></div>
+<div class="panel reveal"><div class="hd">Tes otomatis lulus</div><div class="bd"><div class="two"><div><span class="num">839</span><span>PHP</span></div><div><span class="num js">31</span><span>JS</span></div></div></div></div>
+<div class="panel reveal"><div class="hd">Peran</div><div class="bd"><span class="num">5</span><p>hak akses terpisah: admin, PIC, trainer, supervisor, manajemen</p></div></div>
+</div>
+</section>
+
+<!-- === BELUM SELESAI === -->
+<section class="slide col s-todo" data-surface="plain" aria-label="Yang belum selesai">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Jujur</span><span class="pg"></span></div>
+<h2 class="reveal">Yang <em>belum</em> selesai.</h2>
+<div class="grid4">
+<div class="panel reveal"><div class="hd">Belum terisi</div><div class="big"><span class="num w">Lisensi</span><small>per orang</small></div><div class="txt"><h3>Masa berlaku per orang</h3><p>Excel hanya punya total bulanan. Tanggal berlaku harus diisi dari sumber lain.</p></div></div>
+<div class="panel reveal"><div class="hd">Baru sebagian</div><div class="big"><span class="num"><span class="rd">XX</span></span><small>dari <span class="rd" style="font-size:.9em">XX</span> training</small></div><div class="txt"><h3>Jam training</h3><p>Baru terisi untuk sebagian kecil jenis training.</p></div></div>
+<div class="panel reveal"><div class="hd">Menunggu IT Vale</div><div class="big"><span class="num w">Hosting</span><small>dan sumber BN</small></div><div class="txt"><h3>Jawaban IT</h3><p>Tempat aplikasi berjalan dan sumber nomor BN belum diputuskan.</p></div></div>
+<div class="panel reveal"><div class="hd">Perlu waktu</div><div class="big"><span class="num w">Prediksi</span><small>tidak hadir</small></div><div class="txt"><h3>Butuh data bersih</h3><p>Prediksi baru masuk akal setelah data terkumpul beberapa bulan.</p></div></div>
+</div>
+</section>
+
+<!-- === LANGKAH BERIKUT === -->
+<section class="slide col s-next" data-surface="plain" aria-label="Langkah berikut">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Langkah berikut</span><span class="pg"></span></div>
+<h2 class="reveal">Tiga langkah <em>untuk melanjutkan.</em></h2>
+<div class="stairs">
+<div class="stair reveal"><div class="n">1</div><div class="bd"><h3>Uji coba data nyata</h3><p>HSSER mencoba Rambu dengan data training yang sebenarnya.</p></div></div>
+<div class="stair reveal"><div class="n">2</div><div class="bd"><h3>Jawaban IT Vale</h3><p>Hosting, login SSO, dan sumber nomor BN.</p></div></div>
+<div class="stair reveal"><div class="n">3</div><div class="bd"><h3>Satu kelas percontohan</h3><p>Dari daftar sampai laporan, dalam satu kelas yang nyata.</p></div></div>
+</div>
+</section>
+
+<!-- === PENUTUP === -->
+<section class="slide s-close" data-surface="plain" aria-label="Penutup">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div><h1 class="reveal">Siap <em>diuji.</em></h1>
+<p class="sub reveal">Rambu: satu catatan, tidak ada angka yang diketik dua kali.</p></div>
+<div class="card reveal"><div class="qr" style="flex-direction:column;align-items:flex-start"><img src="assets/logo-vale.png" alt="Logo Vale" style="width:360px"><b>Rambu</b><span style="color:var(--ink2);font-size:28px;font-weight:500">Departemen HSSER<br>PT Vale Indonesia Tbk, Sorowako<br>Desember 2026</span></div></div>
+</section>
+
+<div class="progress" id="progress"></div>
+</main>
+</div>
+<div class="edit-hotzone"></div><button class="edit-toggle" id="editToggle" title="Edit mode (E)">Edit</button>
+<script>
+/* === SLIDE CONTROLLER ===
+   Keyboard (arrows, space, PageUp/Down, Home/End), swipe, wheel. Chrome stays outside slide design. */
+class Deck {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.stage = document.getElementById('deckStage');
+    this.bar = document.getElementById('progress');
+    this.i = 0;
+    this.scale(); addEventListener('resize', () => this.scale());
+    /* Stagger each slide's .reveal children so they arrive in reading order */
+    this.slides.forEach(s => s.querySelectorAll('.reveal').forEach((el, n) => el.style.transitionDelay = (0.12 + n * 0.09) + 's'));
+    addEventListener('keydown', e => this.key(e));
+    let x0 = null;
+    addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) this.go(this.i + (d < 0 ? 1 : -1)); x0 = null; });
+    let lock = false;
+    addEventListener('wheel', e => { if (lock || Math.abs(e.deltaY) < 30) return; lock = true; this.go(this.i + (e.deltaY > 0 ? 1 : -1)); setTimeout(() => lock = false, 700); }, { passive: true });
+    const h = parseInt(location.hash.slice(1), 10); this.go(isNaN(h) ? 0 : h - 1);
+  }
+  scale() {
+    const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+    this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+  }
+  key(e) {
+    if (e.target.isContentEditable) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.go(this.i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.go(this.i - 1); }
+    else if (e.key === 'Home') this.go(0); else if (e.key === 'End') this.go(this.slides.length - 1);
+  }
+  go(n) {
+    this.i = Math.max(0, Math.min(n, this.slides.length - 1));
+    this.slides.forEach((s, k) => { s.classList.toggle('active', k === this.i); s.classList.toggle('visible', k === this.i); });
+    this.bar.style.width = ((this.i + 1) / this.slides.length * 100) + '%';
+    document.querySelectorAll('.pg').forEach(p => p.textContent = String(this.i + 1).padStart(2, '0') + ' / ' + String(this.slides.length).padStart(2, '0'));
+    history.replaceState(null, '', '#' + (this.i + 1));
+  }
+}
+window.deck = new Deck();
+
+/* === INLINE EDITING ===
+   Press E (or hover the top-left corner) to edit text in place. Ctrl+S downloads the edited file. */
+(function () {
+  const sel = 'h1,h2,h3,p,li,.note';
+  let on = false;
+  const btn = document.getElementById('editToggle'), zone = document.querySelector('.edit-hotzone');
+  let t = null;
+  function toggle() {
+    on = !on; btn.classList.toggle('active', on);
+    document.querySelectorAll(sel).forEach(el => on ? el.setAttribute('contenteditable', 'true') : el.removeAttribute('contenteditable'));
+  }
+  zone.addEventListener('mouseenter', () => { clearTimeout(t); btn.classList.add('show'); });
+  zone.addEventListener('mouseleave', () => { t = setTimeout(() => { if (!on) btn.classList.remove('show'); }, 400); });
+  btn.addEventListener('mouseenter', () => clearTimeout(t));
+  btn.addEventListener('mouseleave', () => { t = setTimeout(() => { if (!on) btn.classList.remove('show'); }, 400); });
+  btn.addEventListener('click', toggle); zone.addEventListener('click', toggle);
+  addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) toggle();
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      const was = on; if (on) toggle();
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      a.download = location.pathname.split('/').pop() || 'deck.html'; a.click(); if (was) toggle();
+    }
+  });
+})();
+</script>
+<div class="rotate-hint" role="status"><span>Paling nyaman dibuka di layar PC. Di HP, putar ke mode landscape agar slide tampil lebih besar.</span><button type="button" onclick="this.parentNode.classList.add('hidden')">Tutup</button></div></body>
+</html>
