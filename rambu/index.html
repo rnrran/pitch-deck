@@ -272,6 +272,17 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
 .sign.y .lamp{background:var(--warn-bg)}.sign.y .lamp i{background:#d97706}.sign.y h3{color:var(--warn)}
 .sign.r .lamp{background:var(--bad-bg)}.sign.r .lamp i{background:#dc2626}.sign.r h3{color:var(--bad)}
 
+/* Pasang seperti aplikasi */
+.s-pwa{display:grid;grid-template-columns:1fr 930px;gap:56px;align-items:center}
+.s-pwa h2{font-size:88px}
+.s-pwa .bl{margin-top:30px;gap:18px}
+.s-pwa .bl li{font-size:30px;line-height:1.36}
+.pwa{display:grid;grid-template-columns:300px 270px 270px;gap:44px;align-items:start}
+.pwa .col{display:flex;flex-direction:column;gap:26px}
+.pwa .frame{box-shadow:8px 8px 0 var(--gold)}
+.pwa .frame.phone{box-shadow:8px 8px 0 var(--ink)}
+.pwa .cap{font-size:24px;margin-top:16px;line-height:1.25}
+
 /* Animasi masuk berurutan */
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
 .slide.visible .reveal{opacity:1;transform:none}
@@ -462,6 +473,29 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
 <div class="txt"><h2 class="reveal">Lisensi habis, <em>ketahuan sebelum</em> terlambat.</h2>
 <ul class="bl"><li class="reveal">Peringatan 90, 60, dan 30 hari ke PIC dan admin</li><li class="reveal">Paspor digital dibuka lewat QR, tanpa login</li><li class="reveal">Supervisor memindai: hijau boleh, merah tidak</li></ul></div>
 <div class="pp"><figure class="ph reveal"><div class="frame phone"><img src="assets/hp-paspor-hijau.webp" alt="Paspor digital berstatus hijau, nama disensor"></div><span class="badge ok">Hijau</span></figure><figure class="ph reveal"><div class="frame phone"><img src="assets/hp-paspor-merah.webp" alt="Paspor digital berstatus merah, nama disensor"></div><span class="badge bad">Merah</span></figure><figure class="ph reveal"><div class="frame phone"><img src="assets/hp-scan-supervisor.webp" alt="Hasil scan supervisor: memenuhi syarat, nama disensor"></div><span class="badge go">Boleh bekerja</span></figure></div>
+</section>
+
+<!-- === PASANG SEPERTI APLIKASI === -->
+<section class="slide s-pwa" data-surface="plain" aria-label="Pasang seperti aplikasi">
+<div class="tape t1"></div><div class="tape t2"></div>
+<div class="chrome"><span class="eyebrow">Pasang seperti aplikasi</span><span class="pg"></span></div>
+<div>
+  <h2 class="reveal">Pasang <em>seperti</em> aplikasi.</h2>
+  <ul class="bl reveal">
+    <li>Sudah tersedia. Di desktop (Chrome atau Edge) dan HP Android lewat item <b>Pasang aplikasi</b>.</li>
+    <li>Di iPhone lewat petunjuk <b>Tambah ke Layar Utama</b>.</li>
+    <li>Ada halaman offline, dan pemberitahuan <b>Versi baru tersedia</b> saat ada pembaruan.</li>
+    <li>Aman: hanya aset tampilan yang disimpan di perangkat. Halaman login dan paspor tidak disimpan, dan tetap butuh internet.</li>
+  </ul>
+</div>
+<div class="pwa">
+  <div class="col reveal">
+    <div><div class="frame"><img src="assets/pwa-menu-pasang.webp" alt="Menu akun dengan item Pasang aplikasi, data disensor"></div><div class="cap">Desktop dan Android</div></div>
+    <div><div class="frame"><img src="assets/pwa-toast-versi-baru.webp" alt="Pemberitahuan Versi baru tersedia"></div><div class="cap">Pembaruan</div></div>
+  </div>
+  <div class="reveal"><div class="frame phone"><img src="assets/pwa-ios-tambah-layar.webp" alt="Petunjuk Tambah ke Layar Utama di iPhone"></div><div class="cap">iPhone</div></div>
+  <div class="reveal"><div class="frame phone"><img src="assets/pwa-offline.webp" alt="Halaman offline"></div><div class="cap">Halaman offline</div></div>
+</div>
 </section>
 
 <!-- === TITIK BALIK === -->
